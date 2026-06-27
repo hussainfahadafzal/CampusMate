@@ -5,7 +5,10 @@ from app.config import get_settings
 
 # TODO: Remove create_all once Alembic migrations are wired up (Day 3).
 from app.database import Base, engine
+import app.models  # noqa: F401 — registers all models with Base before create_all
 Base.metadata.create_all(bind=engine)
+
+from app.routers import auth as auth_router
 
 settings = get_settings()
 
@@ -22,6 +25,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+app.include_router(auth_router.router)
 
 
 @app.get("/health", tags=["meta"])

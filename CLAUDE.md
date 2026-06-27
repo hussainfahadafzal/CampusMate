@@ -60,4 +60,11 @@ CampusMate/
 |--------|------|------|-------------|
 | GET | `/health` | None | Liveness check → `{"status":"ok"}` |
 
+### Auth
+| Method | Path | Auth | Description |
+|--------|------|------|-------------|
+| POST | `/auth/signup` | None | Register a new student; returns `Token` (201) |
+| POST | `/auth/login` | None | Verify credentials; returns `Token` (200) |
+| GET | `/auth/me` | Bearer | Returns `UserOut` for the token holder |
+
 <!-- Append new endpoints here each day as they are built -->
